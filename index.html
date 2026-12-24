@@ -139,7 +139,12 @@
   .star{border-top:1px solid var(--line);padding:16px 0 4px;display:grid;grid-template-columns:104px 1fr;gap:18px}
   .star b{letter-spacing:.12em;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--rust);padding-top:4px}
   .star p{margin:0 0 12px}
-  .story-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .stories-subhead{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap;
+    margin:56px 0 0;padding-top:36px;border-top:1px solid var(--line)}
+  .stories-subhead h3{font-family:"Newsreader",Georgia,"Songti SC",serif;font-weight:400;
+    font-size:clamp(30px,3.8vw,46px);line-height:1.15;margin:0}
+  .stories-subhead p{margin:0;color:var(--muted);font-size:14.5px}
+  .story-grid-3{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:24px}
   .beat{border-top:1px solid var(--line);padding:16px 0 2px}
   .beat b{display:block;letter-spacing:.12em;font-size:11px;font-weight:700;text-transform:uppercase;color:var(--rust);margin:0 0 8px}
   .beat p{margin:0 0 12px}
@@ -287,7 +292,7 @@
 
       <aside class="side">
         <h4 data-i18n="side1h">Additional experience</h4>
-        <p class="big" data-i18n="side1">Peer support · Crisis intervention · Harm-reduction outreach · Disability services · Teaching</p>
+        <p class="big" data-i18n="side1">Peer support · Crisis intervention · Harm-reduction outreach · Disability services · Teaching · The Everywhere Project · Avoice Program</p>
 
         <h4 data-i18n="side2h">Education</h4>
         <div class="edu"><span class="yr">2024</span><div><b data-i18n="edu1t">B.A. in Psychology</b><span data-i18n="edu1d">Cornell University, Arts &amp; Sciences — minors in Cognitive Science, Information Science &amp; Business · GPA 3.90 · Dean’s List</span></div></div>
@@ -380,6 +385,11 @@
       </div>
     </div>
 
+    <div class="stories-subhead">
+      <h3 data-i18n="vol_h">Volunteer &amp; community</h3>
+      <p data-i18n="vol_p">Crisis Text Line · Title IX response · The Everywhere Project · Avoice Program</p>
+    </div>
+
     <div class="story-grid-3">
       <article class="story-card sage">
         <p class="k" data-i18n="st4k">Crisis intervention · Crisis Text Line</p>
@@ -399,13 +409,22 @@
         <div class="beat"><b data-i18n="st5b3">Outcome</b><p data-i18n="st5d3">Because it was handled this way, they felt safe and continued to stay in the program — a reminder that protecting someone’s agency is part of keeping them safe.</p></div>
       </article>
 
-      <article class="story-card rose">
+      <article class="story-card rose" id="everywhere-project">
         <p class="k" data-i18n="st6k">Community outreach · The Everywhere Project</p>
         <h3 data-i18n="st6t">Food, Familiarity, and a Safer Space on the Street</h3>
         <p data-i18n="st6p">I volunteered with The Everywhere Project, a local harm-reduction organization in Kensington, Philadelphia, which offered clean needles to people in the neighborhood.</p>
         <div class="beat"><b data-i18n="st6b1">Show up weekly</b><p data-i18n="st6d1">Every week, I helped deliver safe, clean food on the street.</p></div>
         <div class="beat"><b data-i18n="st6b2">Build rapport</b><p data-i18n="st6d2">The key takeaway was really talking with every individual — building familiarity and rapport, and giving people a safe space to talk, have food, and feel secure.</p></div>
         <div class="beat"><b data-i18n="st6b3">Community &amp; bond</b><p data-i18n="st6d3">That consistency turned weekly outreach into a sense of community and bond.</p></div>
+      </article>
+
+      <article class="story-card sage" id="avoice-program">
+        <p class="k" data-i18n="st7k">Volunteer · Avoice Program · Jun 2019 – Dec 2022</p>
+        <h3 data-i18n="st7t">Standing With Chinese-Speaking Women Overseas</h3>
+        <p data-i18n="st7p">With the Avoice Program, I supported Chinese-speaking women living overseas who were experiencing domestic violence.</p>
+        <div class="beat"><b data-i18n="st7b1">My role</b><p data-i18n="st7d1">Outreach and human resources (HR) — contributing to the program in an outreach/HR capacity.</p></div>
+        <div class="beat"><b data-i18n="st7b2">Who it serves</b><p data-i18n="st7d2">Chinese-speaking women overseas experiencing domestic violence — support in a familiar language, far from home.</p></div>
+        <div class="beat"><b data-i18n="st7b3">When</b><p data-i18n="st7d3">June 2019 to December 2022.</p></div>
       </article>
     </div>
   </section>
@@ -484,7 +503,7 @@ var ZH = {
   j4w:"2024 年 6 – 8 月", j4tag:"临床实习",
   j4org:"中山大学附属医院精神科中心", j4t:"志愿实习生 · 临床研究协调员", j4p:"中国 · 深圳",
   j4d:"重新设计 300+ 次心理咨询与 TMS 治疗的排程流程，将设备准备时间缩短 20%，并与多学科团队共同整理神经影像与临床文档。",
-  side1h:"其他经历", side1:"同伴支持 · 危机干预 · 减害外展 · 残障服务 · 教学",
+  side1h:"其他经历", side1:"同伴支持 · 危机干预 · 减害外展 · 残障服务 · 教学 · The Everywhere Project · Avoice Program",
   side2h:"教育背景",
   edu1t:"心理学学士", edu1d:"康奈尔大学文理学院 — 认知科学、信息科学与商学辅修 · GPA 3.90 · 院长名单",
   edu2t:"研究发表", edu2d:"东方心理学会（EPA）2025 年会，纽约 — 关于宜人性、慷慨与慈善捐赠的海报发表",
@@ -536,6 +555,12 @@ var ZH = {
   st6b1:"每周到场", st6d1:"每周，我都帮忙在街头分发安全、干净的食物。",
   st6b2:"建立信任关系", st6d2:"最大的收获是真正与每一个人交谈——慢慢建立熟悉感与信任（rapport），给人们一个安全的空间，可以说话、吃东西、感到安心。",
   st6b3:"社区与联结", st6d3:"这种持续的到场，让每周的外展变成了一种社区感与联结。",
+  vol_h:"志愿者与社区经历", vol_p:"Crisis Text Line · Title IX 响应 · The Everywhere Project · Avoice Program",
+  st7k:"志愿者 · Avoice Program · 2019 年 6 月 – 2022 年 12 月", st7t:"与海外华语女性站在一起",
+  st7p:"在 Avoice Program，我支持身处海外、正在经历家庭暴力的华语女性。",
+  st7b1:"我的角色", st7d1:"外展与人力资源（HR）——以 outreach/HR 的角色参与这个项目。",
+  st7b2:"服务对象", st7d2:"身处海外、经历家庭暴力的华语女性——在远离家乡的地方，用熟悉的语言获得支持。",
+  st7b3:"时间", st7d3:"2019 年 6 月至 2022 年 12 月。",
   ab_k:"关于我", ab_h:"先有好奇心，始终看见系统。",
   ab1:"我的路径从康奈尔的住宿危机响应，走到宾大的急症照护研究——场景不同，信念相同：<strong>当有人认真倾听、清楚解释，并在其身处的系统内切实跟进时，人们会过得更好。</strong>",
   ab2:"我被个体照护与系统设计相遇的工作吸引——无论是尊重家庭至暗时刻的知情同意流程、降低求助门槛的双语倾听空间，还是让好决策成为可能的数据系统。我使用普通话与英语工作，并将这份跨文化视角带入每一个团队。",
