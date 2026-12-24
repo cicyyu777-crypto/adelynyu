@@ -4,6 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
+<script>document.documentElement.classList.add("js");</script>
 <link rel="icon" href="data:," />
 <title>Wenyu (Adelyn) Yu — Clinical Research &amp; Human Services</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -107,12 +108,29 @@
   .story-card .k{color:var(--rust);letter-spacing:.14em;font-size:11.5px;font-weight:700;text-transform:uppercase;margin:0 0 18px}
   .story-card h3{font-family:"Newsreader",Georgia,serif;font-weight:400;font-size:clamp(26px,3vw,36px);line-height:1.2;margin:0 0 14px}
   .story-card p{color:var(--ink-soft);line-height:1.6;margin:0 0 18px;font-size:15px}
-  details summary{cursor:pointer;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:5px;
-    min-height:36px;display:inline-flex;align-items:center;list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details .more{margin-top:14px;line-height:1.7;font-size:15px}
-  .story-main details .more{color:#e2eccd}
-  .story-card details .more{color:var(--ink-soft)}
+  /* story toggles */
+  .stories-tools{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:-26px 0 24px}
+  .stories-tools p{margin:0;color:var(--muted);font-size:14.5px}
+  .toggle-all{border:1.5px solid var(--green2);background:transparent;color:var(--green);border-radius:999px;
+    padding:9px 18px;min-height:42px;font-weight:700;font-size:13.5px}
+  .toggle-all:hover{background:var(--green);color:var(--cream)}
+  .story-card{display:flex;flex-direction:column}
+  .story-card .toggle-panel{margin-bottom:6px}
+  .story-card .more{line-height:1.7;font-size:15px;color:var(--ink-soft);padding-bottom:8px}
+  .toggle-btn{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-top:auto;
+    padding:11px 18px;min-height:44px;border-radius:999px;border:1.5px solid var(--green2);
+    background:transparent;color:var(--green);font-weight:700;font-size:14px}
+  .toggle-btn:hover{background:var(--green);border-color:var(--green);color:var(--cream)}
+  .story-feature .toggle-btn{margin-top:30px;border-color:rgba(247,249,239,.55);color:var(--cream)}
+  .story-feature .toggle-btn:hover{background:rgba(247,249,239,.14);border-color:var(--cream)}
+  .toggle-btn:focus-visible,.toggle-all:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+  .chev{display:inline-flex;transition:transform .35s ease}
+  .toggle-btn[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  html.js .toggle-panel{display:grid;grid-template-rows:0fr;visibility:hidden;
+    transition:grid-template-rows .45s ease,visibility 0s linear .45s}
+  html.js .toggle-panel.open{grid-template-rows:1fr;visibility:visible;
+    transition:grid-template-rows .45s ease,visibility 0s}
+  .toggle-inner{overflow:hidden;min-height:0}
   .story-feature{background:var(--green);color:var(--cream);padding:clamp(28px,4vw,52px)}
   .story-feature .tagrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;letter-spacing:.14em;font-size:11.5px;font-weight:700;text-transform:uppercase;color:#c8dcb2}
   .story-feature h3{font-family:"Newsreader",Georgia,"Songti SC",serif;font-weight:300;font-size:clamp(36px,4.8vw,60px);line-height:1.12;margin:34px 0 20px;max-width:16em}
@@ -192,7 +210,7 @@
     .metric:nth-child(odd){border-left:0;padding-left:0}
     .star{grid-template-columns:1fr;gap:4px}
   }
-  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}html.js .toggle-panel,.chev{transition:none}}
 </style>
 </head>
 <body>
@@ -313,6 +331,11 @@
       <h2 class="serif" data-i18n="st_h">How I work, learn, and make decisions.</h2>
     </div>
 
+    <div class="stories-tools">
+      <p data-i18n="toggle_hint">Stories start folded — tap “Read the story” to expand one.</p>
+      <button class="toggle-all" id="toggle-all" type="button"><span class="toggle-all-label">Expand all stories</span></button>
+    </div>
+
     <article class="story-feature">
       <div class="tagrow"><span data-i18n="st1k">Highlight story · Project lead</span><span data-i18n="st1r">Reprieve · Penn Medicine first launch</span></div>
       <h3 data-i18n="st1t">Launching Penn Medicine’s First Reprieve Cardiovascular Device Trial</h3>
@@ -326,6 +349,7 @@
         <div class="metric"><b data-i18n="m4b">Template</b><span data-i18n="m4">PI recognized the model as a potential template for future device launches</span></div>
       </div>
 
+      <div class="toggle-panel" id="panel-reprieve"><div class="toggle-inner">
       <div class="phases">
         <div class="phase">
           <h4><span class="num">01</span><span data-i18n="ph1h">Challenge — Preexisting friction</span></h4>
@@ -349,6 +373,8 @@
       </div>
 
       <p class="lesson" data-i18n="lesson">“Operational friction is often a system problem, not a people problem. Instead of asking people to work harder, we can redesign the process to make the right thing easier to do.”</p>
+      </div></div>
+      <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-reprieve" data-variant="full"><span class="toggle-label">Read the full story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
     </article>
 
     <div class="story-grid">
@@ -356,10 +382,13 @@
         <p class="k" data-i18n="stxk">Communication · Emergency medicine</p>
         <h3 data-i18n="stxt">Explaining Technical Trials in Plain Language</h3>
         <p data-i18n="stxp">How do you explain technical questions to nontechnical people? In the ED, right after traumatic injury, that question is the job.</p>
+        <div class="toggle-panel" id="panel-star"><div class="toggle-inner">
         <div class="star"><b data-i18n="starS">Situation</b><p data-i18n="stxs">As an Emergency Medicine Clinical Research Coordinator, I consent patients and families into complex trials right after traumatic injuries. One study compares recovery between whole blood and component blood after a massive transfusion, requiring randomization, DNA sampling, and ongoing blood draws.</p></div>
         <div class="star"><b data-i18n="starT">Task</b><p data-i18n="stxtask">Explain the study’s design, risks, and sample collection so overwhelmed patients could make a truly informed decision without feeling lost or pressured.</p></div>
         <div class="star"><b data-i18n="starA">Action</b><p data-i18n="stxa">First, I checked in with the nurse and family to ensure the timing was right and prioritize the patient’s wellbeing. Next, I stripped out medical jargon and kept it brief — explaining that because they lost a lot of blood, the study randomly assigns them to either separated blood parts like red blood cells and plasma (standard care) or whole blood, like what naturally flows in their veins. Finally, I connected the samples to the bigger purpose: tracking their recovery helps future trauma patients, and studying DNA helps doctors customize treatments based on genetics.</p></div>
         <div class="star"><b data-i18n="starR">Result</b><p data-i18n="stxr">Leading with empathy and clear purpose kept patients engaged and built trust quickly, resulting in higher consent rates for both the ongoing blood draws and the DNA collection.</p></div>
+        </div></div>
+        <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-star"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </article>
 
       <div class="story-side">
@@ -367,20 +396,20 @@
           <p class="k" data-i18n="st2k">Peer support</p>
           <h3 data-i18n="st2t">A Listening Space in Students’ Own Language</h3>
           <p data-i18n="st2p">HEAL &amp; EARS, Cornell — bilingual mental-health peer support for Chinese-speaking international students.</p>
-          <details>
-            <summary data-i18n="read2">Read the story</summary>
+                    <div class="toggle-panel" id="panel-heal"><div class="toggle-inner">
             <div class="more" data-i18n="st2d">As a trained peer mentor with HEAL and EARS, I held confidential, anonymous listening sessions for Chinese-speaking international students, partnered with licensed psychologists on psychoeducational workshops, and helped produce a student podcast on international-student mental health — working to lower the stigma that keeps students from seeking help, and linking them to campus and community resources when they were ready.</div>
-          </details>
+          </div></div>
+          <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-heal"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </article>
 
         <article class="story-card sage">
           <p class="k" data-i18n="st3k">Research</p>
           <h3 data-i18n="st3t">What Generosity Looks Like in the Data</h3>
           <p data-i18n="st3p">Healthy Aging Lab, Cornell — 480+ participants, presented at EPA 2025.</p>
-          <details>
-            <summary data-i18n="read3">Read the story</summary>
+                    <div class="toggle-panel" id="panel-aging"><div class="toggle-inner">
             <div class="more" data-i18n="st3d">In Dr. Corinna Löckenhoff’s Healthy Aging Lab, I analyzed data from 480+ participants using covariate-adjusted regression in SPSS and built a standardized archival system for research and consent records. Our poster — on how agreeableness relates to generosity in social discounting and charitable giving — was presented at the Eastern Psychological Association’s 2025 convention in New York.</div>
-          </details>
+          </div></div>
+          <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-aging"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
         </article>
       </div>
     </div>
@@ -395,36 +424,48 @@
         <p class="k" data-i18n="st4k">Crisis intervention · Crisis Text Line</p>
         <h3 data-i18n="st4t">Contained First, Then Empowered to Decide</h3>
         <p data-i18n="st4p">In my Crisis Text Line conversations, how a conversation begins shapes everything that follows.</p>
+        <div class="toggle-panel" id="panel-ctl"><div class="toggle-inner">
         <div class="beat"><b data-i18n="st4b1">Assess first</b><p data-i18n="st4d1">I always start with a few steps of suicidal-ideation and planning assessment — understanding what the person is thinking, whether there is a plan, and how immediate the risk is — before moving to problem-solving.</p></div>
         <div class="beat"><b data-i18n="st4b2">Sort by immediacy</b><p data-i18n="st4d2">Using the toolkit to analyze the situation, I figure out which issues to focus on based on their immediacy, so the conversation has a clear focus instead of trying to solve everything at once.</p></div>
         <div class="beat"><b data-i18n="st4b3">Decide together</b><p data-i18n="st4d3">From there, I help clients feel contained, then collaboratively evaluate their options and what makes sense to them — empowering them to make their own decisions confidently, rather than deciding for them.</p></div>
+        </div></div>
+        <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-ctl"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </article>
 
       <article class="story-card plain">
         <p class="k" data-i18n="st5k">Residential life · Title IX response</p>
         <h3 data-i18n="st5t">Bridging the Gap Without Taking Away Autonomy</h3>
         <p data-i18n="st5p">As a Resident Advisor, I supported a resident — a minor in the program — who had experienced sexual assault.</p>
+        <div class="toggle-panel" id="panel-titleix"><div class="toggle-inner">
         <div class="beat"><b data-i18n="st5b1">Respond together</b><p data-i18n="st5d1">My supervisor and I handled the situation together, balancing my responsibility to act and connect them to support with particular care because they were a minor.</p></div>
         <div class="beat"><b data-i18n="st5b2">Inform, don’t direct</b><p data-i18n="st5d2">My role was to bridge the gap and inform their decision-making — explaining the options and what each path would involve — while giving total autonomy to the resident themselves over whether to de-escalate or escalate the situation.</p></div>
         <div class="beat"><b data-i18n="st5b3">Outcome</b><p data-i18n="st5d3">Because it was handled this way, they felt safe and continued to stay in the program — a reminder that protecting someone’s agency is part of keeping them safe.</p></div>
+        </div></div>
+        <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-titleix"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </article>
 
       <article class="story-card rose" id="everywhere-project">
         <p class="k" data-i18n="st6k">Community outreach · The Everywhere Project</p>
         <h3 data-i18n="st6t">Food, Familiarity, and a Safer Space on the Street</h3>
         <p data-i18n="st6p">I volunteered with The Everywhere Project, a local harm-reduction organization in Kensington, Philadelphia, which offered clean needles to people in the neighborhood.</p>
+        <div class="toggle-panel" id="panel-everywhere"><div class="toggle-inner">
         <div class="beat"><b data-i18n="st6b1">Show up weekly</b><p data-i18n="st6d1">Every week, I helped deliver safe, clean food on the street.</p></div>
         <div class="beat"><b data-i18n="st6b2">Build rapport</b><p data-i18n="st6d2">The key takeaway was really talking with every individual — building familiarity and rapport, and giving people a safe space to talk, have food, and feel secure.</p></div>
         <div class="beat"><b data-i18n="st6b3">Community &amp; bond</b><p data-i18n="st6d3">That consistency turned weekly outreach into a sense of community and bond.</p></div>
+        </div></div>
+        <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-everywhere"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </article>
 
       <article class="story-card sage" id="avoice-program">
         <p class="k" data-i18n="st7k">Volunteer · Avoice Program · Jun 2019 – Dec 2022</p>
         <h3 data-i18n="st7t">Standing With Chinese-Speaking Women Overseas</h3>
         <p data-i18n="st7p">With the Avoice Program, I supported Chinese-speaking women living overseas who were experiencing domestic violence.</p>
+        <div class="toggle-panel" id="panel-avoice"><div class="toggle-inner">
         <div class="beat"><b data-i18n="st7b1">My role</b><p data-i18n="st7d1">Outreach and human resources (HR) — contributing to the program in an outreach/HR capacity.</p></div>
         <div class="beat"><b data-i18n="st7b2">Who it serves</b><p data-i18n="st7d2">Chinese-speaking women overseas experiencing domestic violence — support in a familiar language, far from home.</p></div>
         <div class="beat"><b data-i18n="st7b3">When</b><p data-i18n="st7d3">June 2019 to December 2022.</p></div>
+        </div></div>
+        <button class="toggle-btn" type="button" aria-expanded="false" aria-controls="panel-avoice"><span class="toggle-label">Read the story</span><span class="chev" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none"><path d="M5 9l7 7 7-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
       </article>
     </div>
   </section>
@@ -509,6 +550,7 @@ var ZH = {
   edu2t:"研究发表", edu2d:"东方心理学会（EPA）2025 年会，纽约 — 关于宜人性、慷慨与慈善捐赠的海报发表",
   side3h:"语言", side3:"普通话（母语）· 英语（高级）",
   st_k:"精选故事", st_h:"我如何工作、学习与做决定。",
+  toggle_hint:"故事默认折叠——点「展开阅读」即可展开任意一篇。",
   st1k:"亮点故事 · 项目负责人", st1r:"Reprieve · Penn Medicine 首次上线",
   st1t:"主导 Penn Medicine 首个 Reprieve 心血管器械试验的上线",
   st1brief:"“作为 Penn Medicine 这款心血管器械首次上线的项目负责人，我识别出两个病区之间的关键断点，并重新设计了团队协作方式——实现 98% 的知情同意率，入组效率提升 50%。”",
@@ -582,9 +624,42 @@ function setLang(lang){
   document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
   document.getElementById("btn-en").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
   document.getElementById("btn-zh").setAttribute("aria-pressed", lang === "zh" ? "true" : "false");
+  refreshToggleLabels();
 }
 document.getElementById("btn-en").addEventListener("click", function(){ setLang("en"); });
 document.getElementById("btn-zh").addEventListener("click", function(){ setLang("zh"); });
+
+function refreshToggleLabels(){
+  var zh = document.documentElement.lang === "zh-CN";
+  document.querySelectorAll(".toggle-btn").forEach(function(btn){
+    var open = btn.getAttribute("aria-expanded") === "true";
+    var full = btn.getAttribute("data-variant") === "full";
+    btn.querySelector(".toggle-label").textContent = zh
+      ? (open ? "收起" : (full ? "展开完整故事" : "展开阅读"))
+      : (open ? "Show less" : (full ? "Read the full story" : "Read the story"));
+  });
+  var anyClosed = document.querySelector('.toggle-btn[aria-expanded="false"]');
+  document.querySelector(".toggle-all-label").textContent = zh
+    ? (anyClosed ? "全部展开" : "全部收起")
+    : (anyClosed ? "Expand all stories" : "Collapse all stories");
+}
+function setToggle(btn, open){
+  btn.setAttribute("aria-expanded", open ? "true" : "false");
+  var panel = document.getElementById(btn.getAttribute("aria-controls"));
+  if (panel) panel.classList.toggle("open", open);
+}
+document.querySelectorAll(".toggle-btn").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    setToggle(btn, btn.getAttribute("aria-expanded") !== "true");
+    refreshToggleLabels();
+  });
+});
+document.getElementById("toggle-all").addEventListener("click", function(){
+  var open = !!document.querySelector('.toggle-btn[aria-expanded="false"]');
+  document.querySelectorAll(".toggle-btn").forEach(function(btn){ setToggle(btn, open); });
+  refreshToggleLabels();
+});
+refreshToggleLabels();
 
 document.getElementById("copy-email").addEventListener("click", function(){
   var btn = this, label = btn.querySelector("[data-i18n]");
